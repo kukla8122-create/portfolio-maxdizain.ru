@@ -3,11 +3,11 @@ const MAX_BYTES = 131072;
 const json = (body, status=200) => new Response(JSON.stringify(body), {status, headers:{'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':ORIGIN,'Vary':'Origin','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const hash = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 class DeliveryError extends Error { constructor(code, uncertain=false) {super(code); this.code=code; this.uncertain=uncertain;} }
-async function api(url, options={}, sending=false) {
+async function api(url, options={}, sending=false, timeoutMs=20000) {
   let response;
-  try { response=await fetch(url,{...options,redirect:'manual',signal:AbortSignal.timeout(20000)}); }
+  try { response=await fetch(url,{...options,redirect:'manual',signal:AbortSignal.timeout(timeoutMs)}); }
   catch(e) {throw new DeliveryError('network_'+e.name,sending);}
-  let body; try{body=await response.json();}catch{throw new DeliveryError('provider_response',sending);}
+  let body; try{body=await response.json();}catch{throw new DeliveryError('provider_response_'+response.status+'_'+(response.headers.get('Content-Type')||'none').split(';')[0],sending);}
   if(!response.ok) throw new DeliveryError(String(body.error?.error_code||body.code||body.error_code||response.status),sending && response.status>=500);
   return body;
 }
@@ -49,12 +49,19 @@ async function deliver(channel,p,env) {
     }
   }
   if(channel==='vk'){
-    const u=await vk(env,'docs.getMessagesUploadServer',{type:'doc',peer_id:env.VK_OWNER_ID}).catch(e=>{e.code='vk_server_'+e.code;throw e;});
-    const form=new FormData();form.append('file',document,name);
-    const uploadRequest=new Request(uploadURL(u.upload_url,'vk'),{method:'POST',body:form});
-    const uploadBytes=await uploadRequest.arrayBuffer();
-    const uploaded=await api(uploadRequest.url,{method:'POST',headers:{'Content-Type':uploadRequest.headers.get('Content-Type')},body:uploadBytes}).catch(e=>{e.code='vk_upload_'+e.code;throw e;});
-    if(!uploaded.file)throw new DeliveryError('upload_token');
+    let uploaded;
+    // Retry only pre-delivery uploads. No message is sent until the file is saved.
+    for(let attempt=0;attempt<4;attempt++){
+      try{
+        const u=await vk(env,'docs.getMessagesUploadServer',{type:'doc',peer_id:env.VK_OWNER_ID});
+        const form=new FormData();form.append('file',document,name);
+        const uploadRequest=new Request(uploadURL(u.upload_url,'vk'),{method:'POST',body:form});
+        const uploadBytes=await uploadRequest.arrayBuffer();
+        uploaded=await api(uploadRequest.url,{method:'POST',headers:{'Content-Type':uploadRequest.headers.get('Content-Type')},body:uploadBytes},false,12000);
+        if(!uploaded.file)throw new DeliveryError('upload_token');
+        break;
+      }catch(e){if(attempt===3||e.code==='upload_host')throw e;await new Promise(r=>setTimeout(r,500*(attempt+1)));}
+    }
     const saved=await vk(env,'docs.save',{file:uploaded.file,title:name}).catch(e=>{e.code='vk_save_'+e.code;throw e;});
     const doc=saved.doc;
     if(!doc?.id||!doc.owner_id)throw new DeliveryError('vk_document');

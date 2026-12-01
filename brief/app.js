@@ -45,7 +45,7 @@ async function sendBrief(){
     if(response.ok&&result.ok&&result.code==='sent'){
       records[digest]={id,sent:true};
       try{localStorage.setItem('maximum_delivery_v1',JSON.stringify(Object.fromEntries(Object.entries(records).slice(-30))))}catch{}
-      status.textContent='Бриф отправлен Катерине в '+({max:'MAX',telegram:'Telegram',vk:'ВКонтакте'}[channel])+'. Номер: '+id.slice(0,8)+'.';status.className='delivery-success';
+      status.textContent='Бриф отправлен Катерине '+({max:'в MAX',telegram:'в Telegram',vk:'во ВКонтакте'}[channel])+'. Номер: '+id.slice(0,8)+'.';status.className='delivery-success';
     }else{
       const messages={unavailable:'Этот мессенджер временно недоступен. Выберите другой или сохраните файл.',rate_limit:'Слишком много попыток. Попробуйте через 10 минут или передайте файл в чате.',failed:'Мессенджер не принял бриф. Попробуйте позже или выберите другой мессенджер.',sending:'Предыдущая отправка ещё не подтверждена. Сохраните копию и уточните получение у Катерины.',uncertain:'Подтверждение доставки не получено. Чтобы не отправить дубликат, уточните получение у Катерины.',unconfirmed:'Не удалось подтвердить доставку. Повторная проверка не создаст дубликат.'};
       status.textContent=messages[result.code]||'Не удалось отправить бриф. Сохраните ответы и передайте файл в чате.';status.className='delivery-error';

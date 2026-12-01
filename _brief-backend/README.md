@@ -26,9 +26,11 @@ The request must originate from `https://portfolio-maxdizain.ru`, use JSON, cont
 
 An idempotency record is reserved before calling a messenger. Unknown delivery outcomes are never automatically resent. The browser keeps the request ID across refresh/network errors. A positive UI result requires a provider message ID and a saved sent status. A failed DB write after delivery leaves the request reserved rather than causing duplicate delivery.
 
-VK multipart bodies are serialized to ArrayBuffer before upload so the runtime uses a known body length. Passing FormData directly timed out against VK's upload server; the fixed-length upload was tested successfully.
+VK multipart bodies are serialized to ArrayBuffer before upload so the runtime uses a known body length. Passing FormData directly timed out against VK's upload server; the fixed-length upload was tested successfully. VK upload hosts can also fail intermittently; up to four fresh upload attempts are allowed before any message is sent. The final message call is never automatically retried after an unknown outcome.
 
 ## Validation
 
 Run `node --test _brief-backend/worker.test.mjs` and `node --check brief/app.js`.
 On 2026-12-01, synthetic TXT briefs were accepted by all three messengers and returned provider message IDs. Telegram private chat and VK recipient permission were checked before sending. The form endpoint was also reachable from the owner's Windows device.
+
+Full generated furniture briefs were also tested from the published form, including explicit consent and duplicate prevention. Seven automated tests cover input bounds, origin restrictions, upload retries and unknown-delivery deduplication.

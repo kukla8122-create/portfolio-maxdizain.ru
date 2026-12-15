@@ -2,6 +2,7 @@
 (()=>{
  'use strict';
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const compact=matchMedia('(max-width:1030px), (max-height:540px) and (orientation:landscape)');
  const q=(s,el=document)=>el.querySelector(s),all=(s,el=document)=>[...el.querySelectorAll(s)];
  if(!reduced.matches&&'IntersectionObserver' in window){
    const io=new IntersectionObserver(entries=>{
@@ -29,7 +30,7 @@
  function drift(){
    pan?.cancel();
    const layer=q('.md-plane:last-child img',canvas);
-   if(!reduced.matches&&layer.animate&&!paused)pan=layer.animate([{transform:'scale(1.086)'},{transform:'scale(1)'}],{duration:9500,easing:'cubic-bezier(.1,.45,.4,1)',fill:'both'});
+   if(!compact.matches&&!reduced.matches&&layer.animate&&!paused)pan=layer.animate([{transform:'scale(1.086)'},{transform:'scale(1)'}],{duration:9500,easing:'cubic-bezier(.1,.45,.4,1)',fill:'both'});
  }
  function schedule(){
    clearTimeout(timer);
@@ -66,7 +67,10 @@
    pan?.pause();
    plane.className='md-plane';plane.append(img);canvas.append(plane);
    current=next;name.textContent=label;select();
-   if(!reduced.matches&&plane.animate){
+   if(!reduced.matches&&plane.animate&&compact.matches){
+     const fade=plane.animate([{opacity:0},{opacity:1}],{duration:370,easing:'ease-in-out'});
+     fade.onfinish=()=>old.remove();
+   }else if(!reduced.matches&&plane.animate){
      const edge=fromMap?'inset(40% 36% 40% 36%)':index<Number(old.dataset.room)?'inset(0 100% 0 0)':'inset(0 0 0 100%)';
      const anim=plane.animate([{clipPath:edge},{clipPath:'inset(0 0 0 0)'}],{duration:1050,easing:ease});
      anim.onfinish=()=>old.remove();
@@ -74,7 +78,7 @@
      name.animate([{opacity:0,transform:'translateY(35%)'},{opacity:1,transform:'none'}],{duration:800,easing:ease});
    }else old.remove();
    plane.dataset.room=String(current);
-   if(!paused&&!reduced.matches&&plane.animate)pan=plane.animate([{transform:'scale(1.055)'},{transform:'scale(1)'}],{duration:8500,easing:'ease-out',fill:'both'});
+   if(!compact.matches&&!paused&&!reduced.matches&&plane.animate)pan=plane.animate([{transform:'scale(1.055)'},{transform:'scale(1)'}],{duration:8500,easing:'ease-out',fill:'both'});
    else pan=null;
    schedule();
  }
@@ -100,6 +104,7 @@
  },{passive:true});
  document.addEventListener('visibilitychange',schedule);
  if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting;schedule()},{threshold:.15}).observe(tour);
+ compact.addEventListener?.('change',()=>{pan?.cancel();pan=null;if(!compact.matches&&!paused)drift()});
  reduced.addEventListener?.('change',()=>{if(reduced.matches){paused=true;pan?.cancel();pan=null;schedule()}});
  tour.addEventListener('focusin',e=>{if(e.target!==play&&e.target.matches(':focus-visible')){paused=true;schedule()}});
  tour.classList.add('md-ready');q('.md-plane').dataset.room='0';select();drift();schedule();

@@ -54,12 +54,23 @@
       sync();
     }).observe(film);
   }
+  // Retry the alternate local export once if the selected file cannot be fetched.
+  let fallback = false;
+  function useAlternate() {
+    if (fallback || hero.naturalWidth) return;
+    fallback = true;
+    const small = hero.currentSrc.includes('kitchen-small');
+    hero.parentElement.querySelector('source')?.remove();
+    hero.removeAttribute('srcset');
+    hero.src = small ? '/atelier/kitchen.webp' : '/atelier/kitchen-small.webp';
+  }
+  hero.addEventListener('error', useAlternate, {once:true});
+  if (hero.complete && !hero.naturalWidth) useAlternate();
   const ready = () => {
     play.hidden = false;
     if (!reduce.matches && !navigator.connection?.saveData && document.visibilityState === 'visible') start();
   };
-  if (hero.decode) hero.decode().then(ready).catch(() => { play.hidden = false; });
-  else if (hero.complete) ready();
+  if (hero.complete && hero.naturalWidth) ready();
   else hero.addEventListener('load', ready, {once:true});
 
   const box = $('#lightbox');

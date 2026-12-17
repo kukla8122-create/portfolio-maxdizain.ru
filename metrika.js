@@ -10,7 +10,9 @@
   var script = document.createElement('script');
   script.async = true;
   script.src = 'https://mc.yandex.ru/metrika/tag.js';
-  document.head.appendChild(script);
+  function loadCounter() { document.head.appendChild(script); }
+  if (typeof window.maxAfterLoad === 'function') window.maxAfterLoad(loadCounter);
+  else loadCounter();
   window.ym(108660885, 'init', {
     clickmap: false,
     trackLinks: false,

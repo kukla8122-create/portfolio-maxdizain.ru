@@ -31,14 +31,19 @@ test('Personal MAX contact and MAX channel count as different actions, only once
  assert.equal(click('/?service=design#contact')[0][1],'contact_section_open');
  assert.equal(click('/projects/alexey-apartment-52m/documents/alexey-complete-project.pdf#page=18')[0][1],'project_pdf_open');
 });
-test('Calculator bounds area, calculates price and keeps selected listing',()=>{
- const elements={};for(const id of ['area','areaRange','sockets','city','avito','result','totalComment','socketsComment']) elements[id]={value:id==='city'?'nizhniy':'40',checked:false,textContent:'',addEventListener(name,fn){this[name]=fn;}};
+test('Calculator validates area, calculates price and keeps selected listing',()=>{
+ const elements={};for(const id of ['area','areaRange','sockets','light','water','city','avito','result','totalComment','socketsComment']) elements[id]={value:id==='city'?'nizhniy':'40',checked:false,textContent:'',setAttribute(k,v){this[k]=v;},removeAttribute(k){delete this[k];},addEventListener(name,fn){this[name]=fn;}};
  const script=fs.readFileSync('kalkulyator-dizayn-proekta.html','utf8').match(/<script>\s*\(function\(\)\{[\s\S]*?<\/script>/)[0].replace(/<\/?script>/g,'');
- vm.runInNewContext(script,{document:{getElementById:id=>elements[id]},Intl,URL,URLSearchParams});
- assert.match(elements.result.textContent,/18\s000/);
- elements.area.value='52';elements.area.input();assert.match(elements.result.textContent,/23\s400/);
- elements.area.value='-10';elements.area.input();assert.equal(elements.area.value,5);
- elements.areaRange.value='600';elements.areaRange.input();assert.equal(elements.area.value,500);
+ vm.runInNewContext(fs.readFileSync('brief/rates.js','utf8')+'\n'+script,{document:{getElementById:id=>elements[id]},Intl,URL,URLSearchParams});
+ assert.match(elements.result.textContent,/20\s000/);
+ elements.area.value='52';elements.area.input();assert.match(elements.result.textContent,/26\s000/);
+ elements.area.value='-10';elements.area.input();assert.equal(elements.result.textContent,'—');
+ assert.equal(elements.area['aria-invalid'],'true');
+ elements.area.value='27,4';elements.area.input();assert.match(elements.result.textContent,/13\s700/);
+ assert.equal(elements.area['aria-invalid'],undefined);
+ elements.light.checked=elements.sockets.checked=elements.water.checked=true;
+ elements.light.change();assert.match(elements.result.textContent,/22\s605/);
+ elements.areaRange.value='600';elements.areaRange.input();assert.equal(elements.area.value,'600');assert.equal(elements.areaRange.max,600);
  elements.city.value='kazan';elements.city.change();assert.match(elements.avito.href,/avito.ru\/kazan\//);
 });
 test('Lead submission preserves attribution and reports success only on server confirmation',async()=>{

@@ -65,6 +65,7 @@
   const leadsForm=document.getElementById('contactForm');
   const leadsStartedAt=Date.now();
   if(params.get('service')==='design') document.getElementById('serviceInput').value='Дизайн-проект';
+  if(params.get('service')==='furniture') document.getElementById('serviceInput').value='Мебель с проектом';
   leadsForm.addEventListener('submit',async e=>{
     e.preventDefault();
     const name=document.getElementById('nameInput').value.trim();

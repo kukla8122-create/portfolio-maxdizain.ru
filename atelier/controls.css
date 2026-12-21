@@ -1,0 +1,60 @@
+/* Vector controls inherit the surrounding text colour, including on iOS. */
+.md-glyph {
+  display:inline-block; vertical-align:-.17em; width:1.14em; height:1.14em;
+  flex:none; pointer-events:none; background-color:currentColor;
+  -webkit-mask:var(--glyph) center / contain no-repeat;
+  mask:var(--glyph) center / contain no-repeat;
+}
+.md-glyph{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-7-7 7 7-7 7'/%3E%3C/svg%3E")}
+.md-glyph[data-icon=expand]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6'/%3E%3C/svg%3E")}
+.md-glyph[data-icon=close]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5l14 14M19 5 5 19'/%3E%3C/svg%3E")}
+.md-glyph[data-icon=play]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4l13 8-13 8z'/%3E%3C/svg%3E")}
+.md-glyph[data-icon=pause]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5v14m8-14v14'/%3E%3C/svg%3E")}
+.md-glyph[data-icon=restart]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11a8 8 0 1 1 2 7m-2-13v6h6'/%3E%3C/svg%3E")}
+.md-glyph[data-icon=heart]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.6 4 13C-2 6 7 0 12 6.5 17 0 26 6 20 13Z'/%3E%3C/svg%3E")}
+.md-glyph[data-icon=check]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E")}
+.md-glyph[data-icon=plus]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-8-8v16'/%3E%3C/svg%3E")}
+.md-glyph[data-icon=minus]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16'/%3E%3C/svg%3E")}
+.md-glyph[data-icon=out]{transform:rotate(-45deg)}
+.md-glyph[data-icon=next]{transform:rotate(45deg)}
+.md-glyph[data-icon=left]{transform:rotate(180deg)}
+.md-glyph[data-icon=down]{transform:rotate(90deg)}
+.md-glyph[data-icon=up]{transform:rotate(-90deg)}
+
+body :is(.btn,.button,.cta,.mini-cta,.primary,.secondary,.btn-gold,.engage-button,.top-cta,.share,.share-btn,.download-btn,.vk-btn,.md-plan button,.studio-contacts>a.primary) {
+  border-radius:999px;
+  min-height:44px;
+  max-width:100%;
+  text-align:center;
+}
+body .studio-contacts>a.primary {border-radius:999px}
+body .studio-contacts a {box-sizing:border-box}
+body :is(a,button):focus-visible {outline:3px solid currentColor;outline-offset:4px}
+body :is(.btn,.button,.cta,.mini-cta,.primary,.secondary,.btn-gold,.engage-button,.share,.top-cta) {
+  box-sizing:border-box; white-space:normal; overflow-wrap:anywhere;
+}
+@media(max-width:950px) and (max-height:420px) and (orientation:landscape){
+  .mast nav.open {grid-template-columns:repeat(2,1fr);column-gap:16px;max-height:calc(100dvh - 69px)}
+}
+
+/* Narrow service headers and shop previews must wrap within the page. */
+header .wrap .brand:has(.brand-logo){display:grid;grid-template-columns:auto 1fr;align-items:center;line-height:1.3}
+header .wrap .brand-logo{grid-row:span 2;margin-block:0}
+header .wrap .brand:has(.brand-logo) span{grid-column:2}
+.actions .btn,.studio-contacts .primary,.button:has(.md-glyph){gap:9px}
+.wrap.article .band>* , .wrap .product>*, .wrap .content-grid>*{min-width:0;overflow-wrap:anywhere}
+.wrap.article img,.subsection .article img{max-width:100%;height:auto;object-fit:contain}
+.wrap.article .band img{max-height:420px;margin:auto}
+@media(max-width:420px){
+ .wrap .product h1{font-size:clamp(28px,8.6vw,36px)}
+ .wrap .product .btn{width:100%;padding-inline:14px}
+ .topbar .brand small{display:none}
+ .topbar .brand{line-height:1.16;font-size:14px}
+ .topbar .mark{flex-shrink:0}
+ .topbar .in{gap:8px}
+}
+@media(max-width:700px){
+ header .wrap:has(.brand-logo){padding-block:15px;row-gap:10px}
+ header .wrap:has(.brand-logo) nav{gap:0 18px}
+ header .wrap:has(.brand-logo) nav a{display:flex;align-items:center;min-height:44px;font-size:14px}
+}

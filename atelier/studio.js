@@ -31,19 +31,19 @@
   }
   function finish() {
     film.classList.remove('playing');
-    play.textContent = '↻ Повторить эскиз';
+    play.innerHTML = '<span class="md-glyph" data-icon="restart" aria-hidden="true"></span>Повторить эскиз';
   }
   function start() {
     paused = false;
     sync();
     film.classList.add('playing');
-    play.textContent = 'Ⅱ Пауза';
+    play.innerHTML = '<span class="md-glyph" data-icon="pause" aria-hidden="true"></span>Пауза';
   }
   $('.timeline').addEventListener('animationend', finish);
   play.onclick = () => {
     if (!film.classList.contains('playing')) return start();
     paused = !paused;
-    play.textContent = paused ? '▶ Продолжить' : 'Ⅱ Пауза';
+    play.innerHTML = paused ? '<span class="md-glyph" data-icon="play" aria-hidden="true"></span>Продолжить' : '<span class="md-glyph" data-icon="pause" aria-hidden="true"></span>Пауза';
     sync();
   };
   document.addEventListener('visibilitychange', sync);
@@ -76,7 +76,22 @@
   const box = $('#lightbox');
   const floor = $('#floor');
   let frames = [], current = 0;
+  const viewer = $('.photo-view');
+  const scale = $('#scalePhoto');
+  const photo = $('#lightboxImg');
+  function zoom(on) {
+    viewer.classList.toggle('zoomed',on);
+    scale.setAttribute('aria-label',on ? 'Уменьшить фото' : 'Увеличить фото');
+    scale.firstElementChild.dataset.icon = on ? 'minus' : 'plus';
+    if (on && photo.naturalHeight) {
+      viewer.style.setProperty('--wide', Math.ceil(viewer.clientHeight * photo.naturalWidth / photo.naturalHeight) + 'px');
+      viewer.scrollLeft = (viewer.scrollWidth - viewer.clientWidth) / 2;
+      viewer.scrollTop = (viewer.scrollHeight - viewer.clientHeight) / 2;
+    }
+  }
+  scale.onclick = photo.onclick = () => zoom(!viewer.classList.contains('zoomed'));
   function change(delta) {
+    zoom(false);
     current = (current + delta + frames.length) % frames.length;
     const item = frames[current];
     $('#lightboxImg').src = item.src;
@@ -101,12 +116,13 @@
     if (e.key === 'ArrowLeft') change(-1);
     if (e.key === 'ArrowRight') change(1);
   };
-  let x;
-  box.ontouchstart = e => { x = e.touches.length === 1 ? e.touches[0].clientX : null; };
+  let x, y;
+  box.ontouchstart = e => { y = e.touches[0].clientY;
+    x = e.touches.length === 1 && !viewer.classList.contains('zoomed') ? e.touches[0].clientX : null; };
   box.ontouchend = e => {
     if (x == null) return;
     const dx = e.changedTouches[0].clientX - x;
-    if (Math.abs(dx) > 60) change(dx > 0 ? -1 : 1);
+    if (Math.abs(dx) > Math.max(60,Math.abs(e.changedTouches[0].clientY-y))) change(dx > 0 ? -1 : 1);
     x = null;
   };
   all('.control button').forEach((b, i) => b.onclick = () => change(i ? 1 : -1));
@@ -138,7 +154,10 @@
         img.loading = 'lazy';
         img.alt = item.alt || item.title;
         img.src = item.preview || item.src;
-        b.append(img);
+        const badge = document.createElement('span');
+        badge.innerHTML = '<span class="md-glyph" data-icon="expand" aria-hidden="true"></span>';
+        b.append(img, badge);
+        b.setAttribute('aria-label','Увеличить фото · ' + img.alt);
         b.onclick = () => show(shown,from+i);
         grid.append(b);
       });

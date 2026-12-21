@@ -1,0 +1,26 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const read = file => fs.readFileSync(file,'utf8');
+const home = read('index.html');
+const pages = Array.from(read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g),
+  m => new URL(m[1]).pathname.slice(1).replace(/(^|\/)$/,'$1index.html'));
+
+test('Vector controls and portfolio anchors on indexed pages',()=>{
+  assert.ok(pages.length>=28);
+  for(const page of pages){
+    const html = read(page);
+    assert.doesNotMatch(html,/↗|↘|⤢|<a href="\/">Портфолио<\/a>/,page);
+    if(html.includes('md-glyph')) assert.match(html,/\/atelier\/controls\.css/,page);
+  }
+  assert.match(home,/id="portfolio"/);
+  assert.match(read('atelier/controls.css'),/-webkit-mask:var\(--glyph\)/);
+  assert.match(read('selection.js'),/data-icon="heart"/);
+});
+test('Portrait top, floor labels and image controls stay in place',()=>{
+  assert.match(read('atelier/atelier.css'),/\.designer img\{[^}]+object-position:center top/);
+  assert.equal((home.match(/data-room="[13]" style="left:\d+%;top:62%"/g)||[]).length,2);
+  assert.match(home,/id="scalePhoto"/);
+  assert.match(home,/class="photo-view"/);
+  assert.doesNotMatch(read('viral-kitchen/index.html'),/<button class="primary floating"/);
+});

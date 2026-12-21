@@ -118,7 +118,7 @@ em{color:var(--accent);font-weight:normal}
 .heading{align-items:end;margin-bottom:clamp(25px,3vw,52px)}
 .heading>a,.shortcuts a,.under,.actions>a:not(.primary){display:inline-block;line-height:1.4;padding:10px 0;border-bottom:1px solid;font-size:clamp(15px,1.04vw,18px)}
 .shortcuts,.actions,.engage-actions,.phones,.filters{flex-wrap:wrap;justify-content:flex-start;gap:16px 28px}
-.primary,.btn-gold,.engage-button{font-size:clamp(15px,1.05vw,18px);line-height:1.4;display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:16px 22px;background:var(--gold);color:var(--fir);font-weight:600;text-align:center;border-radius:2px}
+.primary,.btn-gold,.engage-button{font-size:clamp(15px,1.05vw,18px);line-height:1.4;display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:16px 22px;background:var(--gold);color:var(--fir);font-weight:600;text-align:center;border-radius:999px}
 .primary:hover,.btn-gold:hover,.engage-button:hover{background:#fae6c4;color:var(--fir)}
 .paper .engage-button{background:var(--fir);color:var(--milk)}
 .paper .engage-button:hover{background:#255342}
@@ -188,7 +188,7 @@ figcaption{font-size:14px;min-height:48px;color:var(--muted)}
 #portfolioGrid .photo{aspect-ratio:1.28}
 .more{margin-top:20px}
 .designer{display:grid;grid-template-columns:38% 54%;align-items:center;gap:8%}
-.designer img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 23%}
+.designer img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top}
 .designer p:not(.eyebrow){max-width:55ch}
 .steps h3{font-size:clamp(25px,2vw,36px)}
 blockquote{font:normal clamp(21px,1.65vw,30px)/1.38 var(--serif);letter-spacing:-.01em}
@@ -224,17 +224,26 @@ footer .frame{padding:30px 0;flex-wrap:wrap;font-size:15px;color:var(--muted)}
 
 /* Native dialogs keep keyboard focus and return it on close. */
 html:has(dialog[open]){overflow:hidden}
-dialog{color:var(--milk);border:none;padding:0;background:var(--fir);max-width:96vw;max-height:96dvh}
+dialog{color:var(--milk);border:none;padding:0;background:var(--fir);max-width:100vw;max-height:100dvh}
 dialog::backdrop{background:#061511ed}
 .close{top:12px;right:12px;z-index:2;font-size:32px}
-#lightbox{width:96vw;background:transparent}
-#lightboxImg{width:100%;height:74vh;height:74dvh;object-fit:contain}
+#lightbox{width:100vw;height:100dvh;background:#071c18}
+#lightbox[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#lightbox .control{padding:10px 8px max(12px,env(safe-area-inset-bottom));max-height:35dvh;overflow:auto}
+#lightbox .control button{flex:none}
+#lightbox .close,#scalePhoto{top:max(12px,env(safe-area-inset-top));border:1px solid #ffffff54;font-size:20px}
+#scalePhoto{position:absolute;left:12px;color:white;display:grid;place-items:center;width:46px;height:46px;background:#102e28da;border-radius:50%;z-index:2}
+.photo-view{width:100%;height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+.photo-view.zoomed #lightboxImg{width:max(200%,var(--wide));height:auto;max-width:none;min-height:100%;object-fit:contain}
+#lightboxImg{cursor:zoom-in}
+.zoomed #lightboxImg{cursor:zoom-out}
+#lightboxImg{width:100%;height:100%;object-fit:contain}
 .control{padding:12px 0;text-align:center;justify-content:center}
 .control button{font-size:24px;min-width:48px;height:48px}
 .control div{max-width:76ch}
 #lightboxTitle{color:var(--milk)}
 #lightboxDesc{font-size:14px}
-.md-plan{position:relative;width:min(94vw,64vh)}
+.md-plan{position:relative;width:min(94vw,max(310px,64dvh))}
 .md-plan img{width:100%;height:auto}
 .md-plan button{position:absolute;transform:translate(-50%,-50%);background:var(--fir);color:white;padding:12px;font-size:14px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -305,7 +314,7 @@ dialog::backdrop{background:#061511ed}
  .filters button{font-size:15px}
  #portfolioGrid{grid-template-columns:repeat(2,1fr)}
  #portfolioGrid .photo{aspect-ratio:1.1}
- .designer img{max-height:460px;aspect-ratio:5/4;object-position:50% 21%}
+ .designer img{aspect-ratio:4/5;max-width:410px;justify-self:center}
  .shortcuts,.engage-actions{gap:12px 16px}
  .choice-card>span{margin-top:12px}
  .choice-card small{margin-bottom:0}
@@ -313,7 +322,7 @@ dialog::backdrop{background:#061511ed}
  .phones a{font-size:22px}
  footer .frame{display:grid;grid-template-columns:1fr;gap:8px}
  footer a{padding:8px 0}
- #lightboxImg{height:65dvh}
+
  .control{gap:4px}
  #lightboxDesc{font-size:13px}
 }
@@ -356,16 +365,34 @@ dialog::backdrop{background:#061511ed}
 }
 .photo picture{display:block;width:100%;height:100%}
 .hub h1{font-size:clamp(32px,6vw,64px)}
+
+.mast #menuToggle,.shortcuts a,.heading>a,.under,.actions>a:not(.primary),footer .frame a{min-height:44px}
+.md-plan button{min-height:44px;padding:10px 13px;font-size:clamp(12px,3.4vw,15px);line-height:1.2}
+.choice-card{display:flex;flex-direction:column;align-items:flex-start}
+.choice-card small{margin-top:auto;display:flex;align-items:center;gap:7px;font-size:12px}
+.choice-card small .md-glyph{font-size:17px}
+.choice-card img{width:100%}
+#portfolioGrid .photo::after{content:'';position:absolute;inset:0;border:1px solid #102e281a;pointer-events:none}
+#play{white-space:nowrap}
+#play .md-glyph{margin-right:.3em}
+#contactForm :is(input:not([type=checkbox]),select,textarea){border-radius:12px}
+#contactForm select option{color:#102e28;background:#f7f4ec}
+@media(max-width:480px){
+ .designer .primary,.engage-actions>*{width:100%;justify-content:center}
+ .shortcuts{row-gap:5px}
+ .control div{font-size:14px}
+}
 </style>
-<script defer src="/atelier/studio.js?v=1712c"></script>
-<style>@media(min-width:951px){.hero h1{font-size:min(3.76vw,63px)}}@media(min-width:481px) and (max-width:700px){.hero h1{font-size:min(9.3vw,58px)}}.hero .lead p a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#cfae72}.hero .lead p a:hover{color:#efd195}</style><style>@media(min-width:701px){#housing .housing-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}#housing small{font:600 12px/1.45 system-ui;letter-spacing:.04em}</style></head>
+<script defer src="/atelier/studio.js?v=2112a"></script>
+<style>@media(min-width:951px){.hero h1{font-size:min(3.76vw,63px)}}@media(min-width:481px) and (max-width:700px){.hero h1{font-size:min(9.3vw,58px)}}.hero .lead p a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#cfae72}.hero .lead p a:hover{color:#efd195}</style><style>@media(min-width:701px){#housing .housing-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}#housing small{font:600 12px/1.45 system-ui;letter-spacing:.04em}</style><link rel="stylesheet" href="/atelier/controls.css?v=2112a">
+</head>
 <body id="top">
 <noscript><div><img alt="Top.Mail.Ru" src="https://top-fwz1.mail.ru/counter?id=3772367;js=na" style="position:absolute;left:-9999px;"/></div></noscript>
 <a href="#main-content" class="skip">К содержанию</a>
 <header id="navbar"><div class="frame mast">
  <a href="#home" class="brand"><b>М</b> MAX DESIGN</a>
  <nav aria-label="Разделы" id="mobileMenu"><a href="#featured">Проекты</a><a href="#portfolio">Галерея</a><a href="#services">Услуги</a><a href="/kalkulyator-dizayn-proekta.html">Стоимость</a><a href="#designer">Дизайнер</a><a href="#contact">Контакты</a></nav>
- <a class="talk" href="#contact">Обсудить проект <span aria-hidden="true">↗</span></a>
+ <a class="talk" href="#contact">Обсудить проект <span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a>
  <button id="menuToggle" type="button" aria-controls="mobileMenu" aria-expanded="false">Меню</button>
 </div></header>
 <main id="main-content">
@@ -391,48 +418,48 @@ dialog::backdrop{background:#061511ed}
 <path class="line" pathLength="1" d="M1174 379H1244V614L1174 593ZM1174 457L1244 464M1174 491L1244 500M1023 433V395C1023 373 1044 370 1044 395V460M1440 183L1643 124V840L1440 746M1456 756V201L1626 163V821M1440 26L1508 0M1610 941L1348 756M1139 941L1050 644M810 941L820 639M402 941L615 641M0 941L332 662"/>
 <path class="line" pathLength="1" d="M426 119V473M512 119V473M1330 38V720M1422 38V720M414 128H526M414 203H526M414 272H526M414 345H526M414 414H526M414 470H526M1315 49H1440M1315 167H1440M1315 268H1440M1315 375H1440M1315 469H1440M1315 558H1440M1315 650H1440M1315 722H1440"/></g></svg><i class="rule"></i>
    <svg class="glow" viewBox="0 0 1672 941" aria-hidden="true"><path d="M426 119V473M512 119V473M1330 38V720M1422 38V720M526 359H757M962 359H1112" stroke="#ffdda2" stroke-width="7"/></svg>
-   <button class="zoom" aria-label="Открыть кухню на весь экран">⤢</button>
+   <button class="zoom" aria-label="Открыть кухню на весь экран"><span class="md-glyph" data-icon="expand" aria-hidden="true"></span></button>
   </div>
-  <figcaption><button id="play" hidden>▶ Эскиз и интерьер</button><span class="timeline"></span><span>Кухня у окна</span></figcaption>
+  <figcaption><button id="play" hidden><span class="md-glyph" data-icon="play" aria-hidden="true"></span> Эскиз и интерьер</button><span class="timeline"></span><span>Кухня у окна</span></figcaption>
  </figure>
  <div class="lead"><p>Изготавливаем <a href="/kuhni-na-zakaz/">кухни</a>, <a href="/shkafy-na-zakaz/">шкафы</a> и <a href="/garderobnye-na-zakaz/">гардеробные</a> в Нижнем Новгороде и области. <a href="/dizayn-interera-online/">Дизайн интерьера онлайн</a> и чертежи мебели — по всей России.</p>
- <div class="actions"><a class="primary" target="_blank" rel="noopener noreferrer" href="https://max.ru/u/f9LHodD0cOKZgGLetsmOw2mmk8HbsYnumgW_8Hv58nDMArfuwWhaBozwaZY">Связаться с дизайнером <span aria-hidden="true">↗</span></a><a href="#featured">Смотреть проекты ↓</a></div></div>
+ <div class="actions"><a class="primary" target="_blank" rel="noopener noreferrer" href="https://max.ru/u/f9LHodD0cOKZgGLetsmOw2mmk8HbsYnumgW_8Hv58nDMArfuwWhaBozwaZY">Связаться с дизайнером <span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="#featured">Смотреть проекты <span class="md-glyph" data-icon="down" aria-hidden="true"></span></a></div></div>
 </section>
-<div class="paper"><section class="frame block" id="featured"><div class="heading"><div><p class="eyebrow">Портфолио Катерины Беляковой</p><h2>Избранные проекты</h2></div><a href="/projects/">Все проекты ↗</a></div><div class="pair cases"><a href="/projects/alexey-apartment-52m/"><div class="photo"><picture><source media="(max-width: 480px)" srcset="/projects/alexey-apartment-52m/media/page-42-thumb.webp"><img src="/projects/alexey-apartment-52m/media/page-42.webp" srcset="/projects/alexey-apartment-52m/media/page-42-thumb.webp 1000w, /projects/alexey-apartment-52m/media/page-42.webp 1852w" sizes="(max-width:700px) 90vw, 44vw" fetchpriority="low" alt="Вид из гостиной на обеденный стол и кухню" loading="lazy"></picture></div><h3>Квартира 52 м²<span aria-hidden="true">↗</span></h3><p>Планировка, чертежи мебели и план розеток</p></a>
-<a href="/projects/kitchen-22m/"><div class="photo"><picture><source media="(max-width: 480px)" srcset="/atelier/dining-mobile.webp"><img src="/projects/kitchen-22m/media/01-straight-dining.webp" fetchpriority="low" alt="Кухня с обеденной зоной у окна" loading="lazy"></picture></div><h3>Кухня шириной 2,2 м<span aria-hidden="true">↗</span></h3><p>Прямая и угловая планировки в одном помещении</p></a>
-</div><button class="under" id="tour">Квартира на плане · 4 комнаты ↗</button>
-<dialog id="floor" aria-label="Квартира по комнатам"><button class="close" aria-label="Закрыть план">×</button><div class="md-plan"><img alt="Расстановка мебели в квартире 52 м²" height="1000" loading="lazy" src="/projects/alexey-apartment-52m/media/page-6-thumb.webp" width="707"/>
-<button data-room="0" style="left:73%;top:38%" type="button">Гостиная</button><button data-room="1" style="left:68%;top:81%" type="button">Кухня</button><button data-room="2" style="left:24%;top:38%" type="button">Спальня</button><button data-room="3" style="left:17%;top:81%" type="button">Ванная</button>
+<div class="paper"><section class="frame block" id="featured"><div class="heading"><div><p class="eyebrow">Портфолио Катерины Беляковой</p><h2>Избранные проекты</h2></div><a href="/projects/">Все проекты <span class="md-glyph" data-icon="out" aria-hidden="true"></span></a></div><div class="pair cases"><a href="/projects/alexey-apartment-52m/"><div class="photo"><picture><source media="(max-width: 480px)" srcset="/projects/alexey-apartment-52m/media/page-42-thumb.webp"><img src="/projects/alexey-apartment-52m/media/page-42.webp" srcset="/projects/alexey-apartment-52m/media/page-42-thumb.webp 1000w, /projects/alexey-apartment-52m/media/page-42.webp 1852w" sizes="(max-width:700px) 90vw, 44vw" fetchpriority="low" alt="Вид из гостиной на обеденный стол и кухню" loading="lazy"></picture></div><h3>Квартира 52 м²<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></h3><p>Планировка, чертежи мебели и план розеток</p></a>
+<a href="/projects/kitchen-22m/"><div class="photo"><picture><source media="(max-width: 480px)" srcset="/atelier/dining-mobile.webp"><img src="/projects/kitchen-22m/media/01-straight-dining.webp" fetchpriority="low" alt="Кухня с обеденной зоной у окна" loading="lazy"></picture></div><h3>Кухня шириной 2,2 м<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></h3><p>Прямая и угловая планировки в одном помещении</p></a>
+</div><button class="under" id="tour">Квартира на плане · 4 комнаты <span class="md-glyph" data-icon="out" aria-hidden="true"></span></button>
+<dialog id="floor" aria-label="Квартира по комнатам"><button class="close" aria-label="Закрыть план"><span class="md-glyph" data-icon="close" aria-hidden="true"></span></button><div class="md-plan"><img alt="Расстановка мебели в квартире 52 м²" height="1000" loading="lazy" src="/projects/alexey-apartment-52m/media/page-6-thumb.webp" width="707"/>
+<button data-room="0" style="left:73%;top:38%" type="button">Гостиная</button><button data-room="1" style="left:64%;top:62%" type="button">Кухня</button><button data-room="2" style="left:24%;top:38%" type="button">Спальня</button><button data-room="3" style="left:24%;top:62%" type="button">Ванная</button>
 </div></dialog></section>
-<section id="services" class="frame block divider"><div class="heading"><div><p class="eyebrow">Услуги</p><h2>Что вы хотите заказать?</h2></div></div><div class="triptych"><a class="offer" href="#contact" data-service="Дизайн-проект"><small>01</small><h3>Дизайн-проект</h3><p>Закажите дизайн квартиры онлайн. Подготовим планировку, покажем интерьер в 3D и сделаем чертежи мебели для мастеров.</p><span>Заказать проект <i>↘</i></span></a>
-<a class="offer" href="#contact" data-service="Мебель с проектом"><small>02</small><h3>Мебель с проектом</h3><p>Сделаем кухню, шкаф или гардеробную по вашим размерам. Изготовим в своём цехе и установим в Нижнем Новгороде или области.</p><span>Обсудить мебель <i>↘</i></span></a>
-<a class="offer" href="#contact" data-service="Консультация"><small>03</small><h3>Консультация</h3><p>Разберём план помещения и ваши идеи. Обсудим, где разместить технику и как организовать хранение.</p><span>Записаться <i>↘</i></span></a>
-</div></section></div><section id="interiors" class="frame block"><div class="heading"><div><p class="eyebrow">Детали проектов</p><h2>Интерьерные решения</h2></div><a href="#portfolio">Вся галерея ↓</a></div><div class="pair solutions"><article><button class="photo" aria-label="Увеличить фото · Оливковая классика"><picture><source media="(max-width: 480px)" srcset="/atelier/olive-mobile.webp"><img src="/atelier/olive.webp" alt="Оливковые фасады с филёнками и высокие шкафы у окна" loading="lazy" decoding="async" fetchpriority="low"></picture><span>⤢</span></button><h3><a href="/kuhni-na-zakaz/">Оливковая классика<span aria-hidden="true">↗</span></a></h3></article>
-<article><button class="photo" aria-label="Увеличить фото · Кухня с обеденной зоной"><picture><source media="(max-width: 480px)" srcset="/atelier/table-mobile.webp"><img src="/atelier/table.webp" alt="Светлая кухня с деревянными фасадами и столом у окна" loading="lazy" decoding="async" fetchpriority="low"></picture><span>⤢</span></button><h3><a href="/dizayn-proekt-kuhni/">Кухня с обеденной зоной<span aria-hidden="true">↗</span></a></h3></article>
-<article><button class="photo" aria-label="Увеличить фото · Хранение в прихожей"><picture><source media="(max-width: 480px)" srcset="/atelier/cupboard-mobile.webp"><img src="/atelier/cupboard.webp" alt="Встроенный шкаф со скамьёй и отделкой из деревянных реек" loading="lazy" decoding="async" fetchpriority="low"></picture><span>⤢</span></button><h3><a href="/shkafy-na-zakaz/">Хранение в прихожей<span aria-hidden="true">↗</span></a></h3></article>
-<article><button class="photo" aria-label="Увеличить фото · Терракота и олива"><picture><source media="(max-width: 480px)" srcset="/atelier/bath-mobile.webp"><img src="/atelier/bath.webp" alt="Зеркало с подсветкой, оливковая тумба и тёплая терракота в ванной" loading="lazy" decoding="async" fetchpriority="low"></picture><span>⤢</span></button><h3><a href="/dizayn-interera-online/">Терракота и олива<span aria-hidden="true">↗</span></a></h3></article>
-</div></section><div class="paper"><section id="napravleniya" class="frame block"><div class="heading"><div><p class="eyebrow">Проектирование и изготовление</p><h2>Мебель на заказ и проекты онлайн</h2></div><a href="/kalkulyator-dizayn-proekta.html">Рассчитать дизайн-проект ↗</a></div><div class="triptych list"><a class="offer" href="/kuhni-na-zakaz/"><h3>Кухни на заказ</h3><p>Прямые, угловые и П-образные кухни в Нижнем Новгороде. Фасады AGT и плиты Egger.</p><span>Кухни и материалы <i>↗</i></span></a>
-<a class="offer" href="/shkafy-na-zakaz/"><h3>Шкафы на заказ</h3><p>Встроенные шкафы, купе и распашные модели. Подберём наполнение под ваши вещи.</p><span>Варианты шкафов <i>↗</i></span></a>
-<a class="offer" href="/garderobnye-na-zakaz/"><h3>Гардеробные на заказ</h3><p>Открытое хранение, отдельная комната или ниша. Распределим штанги, ящики и полки.</p><span>Планировка и чек-лист <i>↗</i></span></a>
-<a class="offer" href="/dizayn-interera-online/"><h3>Дизайн интерьера онлайн</h3><p>Онлайн по России. Планировка, 3D и мебельные чертежи за 500 ₽/м². Инженерные схемы отдельно.</p><span>Состав проекта <i>↗</i></span></a>
-<a class="offer" href="/dizayn-proekt-kuhni/"><h3>Проект кухни онлайн</h3><p>Сравним планировки, покажем кухню в 3D и подготовим чертежи для изготовления мебели.</p><span>Пример проекта <i>↗</i></span></a>
-<a class="offer" href="/plan-rozetok-i-vyklyuchateley/"><h3>Планы розеток и света</h3><p>Розетки и свет по 150 ₽/м², вместе 250 ₽/м². Выводы воды и канализации за 75 ₽/м².</p><span>Пример и условия <i>↗</i></span></a>
+<section id="services" class="frame block divider"><div class="heading"><div><p class="eyebrow">Услуги</p><h2>Что вы хотите заказать?</h2></div></div><div class="triptych"><a class="offer" href="#contact" data-service="Дизайн-проект"><small>01</small><h3>Дизайн-проект</h3><p>Закажите дизайн квартиры онлайн. Подготовим планировку, покажем интерьер в 3D и сделаем чертежи мебели для мастеров.</p><span>Заказать проект <i><span class="md-glyph" data-icon="next" aria-hidden="true"></span></i></span></a>
+<a class="offer" href="#contact" data-service="Мебель с проектом"><small>02</small><h3>Мебель с проектом</h3><p>Сделаем кухню, шкаф или гардеробную по вашим размерам. Изготовим в своём цехе и установим в Нижнем Новгороде или области.</p><span>Обсудить мебель <i><span class="md-glyph" data-icon="next" aria-hidden="true"></span></i></span></a>
+<a class="offer" href="#contact" data-service="Консультация"><small>03</small><h3>Консультация</h3><p>Разберём план помещения и ваши идеи. Обсудим, где разместить технику и как организовать хранение.</p><span>Записаться <i><span class="md-glyph" data-icon="next" aria-hidden="true"></span></i></span></a>
+</div></section></div><section id="interiors" class="frame block"><div class="heading"><div><p class="eyebrow">Детали проектов</p><h2>Интерьерные решения</h2></div><a href="#portfolio">Вся галерея <span class="md-glyph" data-icon="down" aria-hidden="true"></span></a></div><div class="pair solutions"><article><button class="photo" aria-label="Увеличить фото · Оливковая классика"><picture><source media="(max-width: 480px)" srcset="/atelier/olive-mobile.webp"><img src="/atelier/olive.webp" alt="Оливковые фасады с филёнками и высокие шкафы у окна" loading="lazy" decoding="async" fetchpriority="low"></picture><span><span class="md-glyph" data-icon="expand" aria-hidden="true"></span></span></button><h3><a href="/kuhni-na-zakaz/">Оливковая классика<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a></h3></article>
+<article><button class="photo" aria-label="Увеличить фото · Кухня с обеденной зоной"><picture><source media="(max-width: 480px)" srcset="/atelier/table-mobile.webp"><img src="/atelier/table.webp" alt="Светлая кухня с деревянными фасадами и столом у окна" loading="lazy" decoding="async" fetchpriority="low"></picture><span><span class="md-glyph" data-icon="expand" aria-hidden="true"></span></span></button><h3><a href="/dizayn-proekt-kuhni/">Кухня с обеденной зоной<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a></h3></article>
+<article><button class="photo" aria-label="Увеличить фото · Хранение в прихожей"><picture><source media="(max-width: 480px)" srcset="/atelier/cupboard-mobile.webp"><img src="/atelier/cupboard.webp" alt="Встроенный шкаф со скамьёй и отделкой из деревянных реек" loading="lazy" decoding="async" fetchpriority="low"></picture><span><span class="md-glyph" data-icon="expand" aria-hidden="true"></span></span></button><h3><a href="/shkafy-na-zakaz/">Хранение в прихожей<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a></h3></article>
+<article><button class="photo" aria-label="Увеличить фото · Терракота и олива"><picture><source media="(max-width: 480px)" srcset="/atelier/bath-mobile.webp"><img src="/atelier/bath.webp" alt="Зеркало с подсветкой, оливковая тумба и тёплая терракота в ванной" loading="lazy" decoding="async" fetchpriority="low"></picture><span><span class="md-glyph" data-icon="expand" aria-hidden="true"></span></span></button><h3><a href="/dizayn-interera-online/">Терракота и олива<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a></h3></article>
+</div></section><div class="paper"><section id="napravleniya" class="frame block"><div class="heading"><div><p class="eyebrow">Проектирование и изготовление</p><h2>Мебель на заказ и проекты онлайн</h2></div><a href="/kalkulyator-dizayn-proekta.html">Рассчитать дизайн-проект <span class="md-glyph" data-icon="out" aria-hidden="true"></span></a></div><div class="triptych list"><a class="offer" href="/kuhni-na-zakaz/"><h3>Кухни на заказ</h3><p>Прямые, угловые и П-образные кухни в Нижнем Новгороде. Фасады AGT и плиты Egger.</p><span>Кухни и материалы <i><span class="md-glyph" data-icon="out" aria-hidden="true"></span></i></span></a>
+<a class="offer" href="/shkafy-na-zakaz/"><h3>Шкафы на заказ</h3><p>Встроенные шкафы, купе и распашные модели. Подберём наполнение под ваши вещи.</p><span>Варианты шкафов <i><span class="md-glyph" data-icon="out" aria-hidden="true"></span></i></span></a>
+<a class="offer" href="/garderobnye-na-zakaz/"><h3>Гардеробные на заказ</h3><p>Открытое хранение, отдельная комната или ниша. Распределим штанги, ящики и полки.</p><span>Планировка и чек-лист <i><span class="md-glyph" data-icon="out" aria-hidden="true"></span></i></span></a>
+<a class="offer" href="/dizayn-interera-online/"><h3>Дизайн интерьера онлайн</h3><p>Онлайн по России. Планировка, 3D и мебельные чертежи за 500 ₽/м². Инженерные схемы отдельно.</p><span>Состав проекта <i><span class="md-glyph" data-icon="out" aria-hidden="true"></span></i></span></a>
+<a class="offer" href="/dizayn-proekt-kuhni/"><h3>Проект кухни онлайн</h3><p>Сравним планировки, покажем кухню в 3D и подготовим чертежи для изготовления мебели.</p><span>Пример проекта <i><span class="md-glyph" data-icon="out" aria-hidden="true"></span></i></span></a>
+<a class="offer" href="/plan-rozetok-i-vyklyuchateley/"><h3>Планы розеток и света</h3><p>Розетки и свет по 150 ₽/м², вместе 250 ₽/м². Выводы воды и канализации за 75 ₽/м².</p><span>Пример и условия <i><span class="md-glyph" data-icon="out" aria-hidden="true"></span></i></span></a>
 </div></section>
-<section id="housing" class="frame block"><div class="heading"><div><p class="eyebrow">Переезд и ремонт</p><h2>Квартира или частный дом?</h2></div></div><div class="triptych list housing-list"><a class="offer" href="/mebel-v-novostroyku/"><small>Нижний Новгород и область</small><h3>Мебель в новостройку</h3><p>Что выбрать по плану застройщика и что проверить после получения ключей.</p><span>С чего начать <i>↗</i></span></a><a class="offer" href="/mebel-dlya-chastnogo-doma/"><small>Нижний Новгород и область</small><h3>Мебель для частного дома</h3><p>Кухня-гостиная, прихожая и хранение для повседневных и сезонных вещей.</p><span>С чего начать <i>↗</i></span></a><a class="offer" href="/dizayn-kvartiry-v-novostroyke/"><small>Онлайн по всей России</small><h3>Дизайн квартиры в новостройке</h3><p>Как спланировать студию или квартиру для семьи до начала отделки.</p><span>С чего начать <i>↗</i></span></a><a class="offer" href="/dizayn-zagorodnogo-doma-online/"><small>Онлайн по всей России</small><h3>Дизайн загородного дома</h3><p>Как подготовить планы этажей и согласовать решения с мастерами в вашем городе.</p><span>С чего начать <i>↗</i></span></a></div></section>
+<section id="housing" class="frame block"><div class="heading"><div><p class="eyebrow">Переезд и ремонт</p><h2>Квартира или частный дом?</h2></div></div><div class="triptych list housing-list"><a class="offer" href="/mebel-v-novostroyku/"><small>Нижний Новгород и область</small><h3>Мебель в новостройку</h3><p>Что выбрать по плану застройщика и что проверить после получения ключей.</p><span>С чего начать <i><span class="md-glyph" data-icon="out" aria-hidden="true"></span></i></span></a><a class="offer" href="/mebel-dlya-chastnogo-doma/"><small>Нижний Новгород и область</small><h3>Мебель для частного дома</h3><p>Кухня-гостиная, прихожая и хранение для повседневных и сезонных вещей.</p><span>С чего начать <i><span class="md-glyph" data-icon="out" aria-hidden="true"></span></i></span></a><a class="offer" href="/dizayn-kvartiry-v-novostroyke/"><small>Онлайн по всей России</small><h3>Дизайн квартиры в новостройке</h3><p>Как спланировать студию или квартиру для семьи до начала отделки.</p><span>С чего начать <i><span class="md-glyph" data-icon="out" aria-hidden="true"></span></i></span></a><a class="offer" href="/dizayn-zagorodnogo-doma-online/"><small>Онлайн по всей России</small><h3>Дизайн загородного дома</h3><p>Как подготовить планы этажей и согласовать решения с мастерами в вашем городе.</p><span>С чего начать <i><span class="md-glyph" data-icon="out" aria-hidden="true"></span></i></span></a></div></section>
 <section id="portfolio" class="frame block divider">
-<div class="heading"><div><p class="eyebrow">МАКСимум мебель</p><h2>Галерея работ</h2></div><a href="/projects/">Проекты с чертежами ↗</a></div>
+<div class="heading"><div><p class="eyebrow">МАКСимум мебель</p><h2>Галерея работ</h2></div><a href="/projects/">Проекты с чертежами <span class="md-glyph" data-icon="out" aria-hidden="true"></span></a></div>
 <div class="filters" role="group" aria-label="Разделы галереи"><button data-filter="all" aria-pressed="true">Все работы</button><button data-filter="kitchen" aria-pressed="false">Кухни</button><button data-filter="wardrobe" aria-pressed="false">Хранение</button><button data-filter="interior" aria-pressed="false">Интерьеры</button><button data-filter="design" aria-pressed="false">Проектирование</button>
 </div><div id="portfolioGrid"></div>
-<div class="more"><p id="portfolioCount" aria-live="polite"></p><button class="under" id="portfolioMore">Показать ещё ↓</button></div>
+<div class="more"><p id="portfolioCount" aria-live="polite"></p><button class="under" id="portfolioMore">Показать ещё <span class="md-glyph" data-icon="down" aria-hidden="true"></span></button></div>
 <noscript><a href="/projects/">Смотреть проекты</a></noscript>
 </section></div>
-<dialog id="lightbox" aria-label="Просмотр изображений"><button class="close" aria-label="Закрыть фото">×</button>
-<img id="lightboxImg" alt=""><div class="control"><button aria-label="Предыдущее фото">←</button><div><p id="lightboxTitle"></p><p id="lightboxDesc"></p></div><button aria-label="Следующее фото">→</button></div></dialog>
+<dialog id="lightbox" aria-label="Просмотр изображений"><button class="close" aria-label="Закрыть фото"><span class="md-glyph" data-icon="close" aria-hidden="true"></span></button>
+<button id="scalePhoto" type="button" aria-label="Увеличить фото"><span class="md-glyph" data-icon="plus" aria-hidden="true"></span></button><div class="photo-view"><img id="lightboxImg" alt=""></div><div class="control"><button aria-label="Предыдущее фото"><span class="md-glyph" data-icon="left" aria-hidden="true"></span></button><div><p id="lightboxTitle"></p><p id="lightboxDesc"></p></div><button aria-label="Следующее фото"><span class="md-glyph" data-icon="right" aria-hidden="true"></span></button></div></dialog>
 <section id="designer" class="frame block designer">
 <img src="/atelier/portrait.webp" alt="Катерина Белякова, дизайнер и мебельный технолог" loading="lazy" width="750" height="1125">
 <div><p class="eyebrow">Дизайнер и мебельный технолог</p><h2>Катерина Белякова</h2>
 <p>Я начинаю проект с ваших привычек. Где вы пьёте утренний кофе, удобно ли достать любимую чашку, куда убираете покупки? От этих мелочей зависят планировка кухни, высота полок и даже расположение розеток.</p>
-<p>Лично веду проект от первого эскиза до установки мебели. Работаю с интерьерами и корпусной мебелью с 2012 года.</p><a class="primary" target="_blank" rel="noopener noreferrer" href="https://max.ru/u/f9LHodD0cOKZgGLetsmOw2mmk8HbsYnumgW_8Hv58nDMArfuwWhaBozwaZY">Связаться с дизайнером <span aria-hidden="true">↗</span></a></div></section>
+<p>Лично веду проект от первого эскиза до установки мебели. Работаю с интерьерами и корпусной мебелью с 2012 года.</p><a class="primary" target="_blank" rel="noopener noreferrer" href="https://max.ru/u/f9LHodD0cOKZgGLetsmOw2mmk8HbsYnumgW_8Hv58nDMArfuwWhaBozwaZY">Связаться с дизайнером <span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a></div></section>
 <section id="about" class="frame block divider">
 <div class="heading"><div><p class="eyebrow">МАКСимум мебель</p><h2>От замера до монтажа</h2></div></div>
 <div id="process" class="steps"><div><small>01</small><h3>Замер</h3><p>Выезжаем по Нижнему Новгороду и Кстово. Другие адреса согласуем отдельно.</p></div><div><small>02</small><h3>3D-проект</h3><p>Показываем планировку, материалы и наполнение до запуска в производство.</p></div><div><small>03</small><h3>Изготовление</h3><p>Производим мебель в своём цехе. Ориентир по сроку — около двух месяцев.</p></div><div><small>04</small><h3>Установка</h3><p>Доставляем, собираем мебель и убираем после монтажа. Гарантия по договору.</p></div></div></section><div class="paper"><section id="reviews" class="frame block"><div class="heading"><div><p class="eyebrow">Отзывы</p><h2>Слово заказчикам</h2></div></div><div class="triptych"><blockquote>«Заказывали кухню и шкаф-купе в новостройку. Катя сделала 3D-проект, который идеально вписался. Монтаж прошел быстро, мастера аккуратные. Спасибо за уют!»<cite>Юлия · Ключищи, кухня и шкаф</cite></blockquote>
@@ -441,7 +468,7 @@ dialog::backdrop{background:#061511ed}
 </div></section>
 <section id="kitchen-test" class="frame block divider">
 <p class="eyebrow">Перед ремонтом</p><h2>Какой стиль кухни вам подходит?</h2>
-<div class="shortcuts"><a href="/viral-kitchen/">Пройти тест ↗</a><a href="/7-oshibok-pri-zakaze-kuhni/">7 ошибок при заказе кухни ↗</a><a href="/garderobnye-na-zakaz/">Как спланировать гардеробную ↗</a></div>
+<div class="shortcuts"><a href="/viral-kitchen/">Пройти тест <span class="md-glyph" data-icon="out" aria-hidden="true"></span></a><a href="/7-oshibok-pri-zakaze-kuhni/">7 ошибок при заказе кухни <span class="md-glyph" data-icon="out" aria-hidden="true"></span></a><a href="/garderobnye-na-zakaz/">Как спланировать гардеробную <span class="md-glyph" data-icon="out" aria-hidden="true"></span></a></div>
 </section><section class="frame block divider" id="choose">
 <span class="engage-label">Ваша подборка</span><h2>Сравните три кухни</h2>
 <p>Дерево, светлые фасады или оливковая классика? Отметьте любимые варианты и отправьте подборку тому, с кем планируете ремонт.</p>
@@ -453,8 +480,8 @@ dialog::backdrop{background:#061511ed}
 <p class="engage-note">Это ваши предпочтения по внешнему виду. Планировку, материалы и стоимость подберём под ваше помещение.</p></div></section></div>
 <section id="contact" class="frame block">
 <div class="pair reach"><div><p class="eyebrow">Контакты</p><h2>Обсудим проект?</h2><p>Для расчёта мебели укажите город, примерные размеры и что хотите заказать. Для дизайн-проекта пришлите площадь и план помещения, если он есть. Напишите Катерине в MAX или позвоните.</p>
-<a class="primary" target="_blank" rel="noopener noreferrer" href="https://max.ru/u/f9LHodD0cOKZgGLetsmOw2mmk8HbsYnumgW_8Hv58nDMArfuwWhaBozwaZY">Связаться с дизайнером <span aria-hidden="true">↗</span></a>
-<div class="phones"><a href="tel:+79159530929">+7 915 953-09-29</a><a href="tel:+79107996471">+7 910 799-64-71</a></div><a class="under" href="/links/">Все контакты на одной странице ↗</a></div>
+<a class="primary" target="_blank" rel="noopener noreferrer" href="https://max.ru/u/f9LHodD0cOKZgGLetsmOw2mmk8HbsYnumgW_8Hv58nDMArfuwWhaBozwaZY">Связаться с дизайнером <span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a>
+<div class="phones"><a href="tel:+79159530929">+7 915 953-09-29</a><a href="tel:+79107996471">+7 910 799-64-71</a></div><a class="under" href="/links/">Все контакты на одной странице <span class="md-glyph" data-icon="out" aria-hidden="true"></span></a></div>
 <div><h3>Заявка на обратный звонок</h3>
 <form class="w-full space-y-4" id="contactForm"><label for="serviceInput">Что вас интересует?</label><select class="share-field" id="serviceInput"><option>Дизайн-проект</option><option>Мебель с проектом</option><option>Консультация</option></select>
 <div>
@@ -475,14 +502,14 @@ dialog::backdrop{background:#061511ed}
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 </button>
 </form><p id="contactStatus" role="status"></p><div class="hidden w-full" id="formSuccess"><p class="text-gold-300/80 text-sm mb-2">Если автоматическая отправка временно недоступна, воспользуйтесь сообщением:</p><label for="requestText">Ваше сообщение</label><textarea class="share-field" id="requestText" readonly="" rows="5"></textarea><div class="engage-actions"><button class="engage-button" id="copyRequest" type="button">Скопировать сообщение</button><a class="engage-button secondary" href="https://max.ru/u/f9LHodD0cOKZgGLetsmOw2mmk8HbsYnumgW_8Hv58nDMArfuwWhaBozwaZY" rel="noopener noreferrer" target="_blank">Открыть MAX</a><a class="engage-button secondary" href="https://vk.me/maximummebel" rel="noopener noreferrer" target="_blank">Открыть чат ВК</a></div></div></div></div>
-<div class="channels"><section><p class="eyebrow">Мебель и интерьеры</p><h3>МАКСимум мебель</h3><div class="directory"><a href="https://www.instagram.com/max_arch_interior/" target="_blank" rel="noopener noreferrer">Instagram<span aria-hidden="true">↗</span></a><a href="https://www.threads.com/@max_arch_interior" target="_blank" rel="noopener noreferrer">Threads<span aria-hidden="true">↗</span></a><a href="https://ru.pinterest.com/ideivdele/" target="_blank" rel="noopener noreferrer">Pinterest<span aria-hidden="true">↗</span></a><a href="https://max.ru/channel_maxmebel_52" target="_blank" rel="noopener noreferrer">Канал в MAX<span aria-hidden="true">↗</span></a><a href="https://t.me/proektkuhni" target="_blank" rel="noopener noreferrer">Telegram<span aria-hidden="true">↗</span></a><a href="https://vk.ru/maximummebel" target="_blank" rel="noopener noreferrer">ВКонтакте<span aria-hidden="true">↗</span></a><a href="https://vk.me/maximummebel" target="_blank" rel="noopener noreferrer">Чат ВКонтакте<span aria-hidden="true">↗</span></a><a href="https://vk.ru/katerina_belyakova" target="_blank" rel="noopener noreferrer">Катерина в ВК<span aria-hidden="true">↗</span></a><a href="https://uslugi.yandex.ru/profile/EkaterinaB-290626" target="_blank" rel="noopener noreferrer">Яндекс Услуги<span aria-hidden="true">↗</span></a><a href="mailto:mebelmaksimum@mail.ru" >Почта студии<span aria-hidden="true">↗</span></a></div></section>
-<section><p class="eyebrow">Программы и автоматизация</p><h3>Идеи в деле</h3><div class="directory"><a href="https://www.instagram.com/idei.v.dele/" target="_blank" rel="noopener noreferrer">Instagram<span aria-hidden="true">↗</span></a><a href="https://www.threads.com/@idei.v.dele" target="_blank" rel="noopener noreferrer">Threads<span aria-hidden="true">↗</span></a><a href="https://ru.pinterest.com/idei_v_dele/" target="_blank" rel="noopener noreferrer">Pinterest<span aria-hidden="true">↗</span></a><a href="https://max.ru/channel_ideivdele" target="_blank" rel="noopener noreferrer">Канал в MAX<span aria-hidden="true">↗</span></a><a href="https://t.me/ideivdeletg" target="_blank" rel="noopener noreferrer">Telegram<span aria-hidden="true">↗</span></a><a href="https://idei-v-dele.ru/" target="_blank" rel="noopener noreferrer">Сайт проекта<span aria-hidden="true">↗</span></a><a href="mailto:hello@idei-v-dele.ru" >Электронная почта<span aria-hidden="true">↗</span></a></div></section>
+<div class="channels"><section><p class="eyebrow">Мебель и интерьеры</p><h3>МАКСимум мебель</h3><div class="directory"><a href="https://www.instagram.com/max_arch_interior/" target="_blank" rel="noopener noreferrer">Instagram<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://www.threads.com/@max_arch_interior" target="_blank" rel="noopener noreferrer">Threads<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://ru.pinterest.com/ideivdele/" target="_blank" rel="noopener noreferrer">Pinterest<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://max.ru/channel_maxmebel_52" target="_blank" rel="noopener noreferrer">Канал в MAX<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://t.me/proektkuhni" target="_blank" rel="noopener noreferrer">Telegram<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://vk.ru/maximummebel" target="_blank" rel="noopener noreferrer">ВКонтакте<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://vk.me/maximummebel" target="_blank" rel="noopener noreferrer">Чат ВКонтакте<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://vk.ru/katerina_belyakova" target="_blank" rel="noopener noreferrer">Катерина в ВК<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://uslugi.yandex.ru/profile/EkaterinaB-290626" target="_blank" rel="noopener noreferrer">Яндекс Услуги<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="mailto:mebelmaksimum@mail.ru" >Почта студии<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a></div></section>
+<section><p class="eyebrow">Программы и автоматизация</p><h3>Идеи в деле</h3><div class="directory"><a href="https://www.instagram.com/idei.v.dele/" target="_blank" rel="noopener noreferrer">Instagram<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://www.threads.com/@idei.v.dele" target="_blank" rel="noopener noreferrer">Threads<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://ru.pinterest.com/idei_v_dele/" target="_blank" rel="noopener noreferrer">Pinterest<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://max.ru/channel_ideivdele" target="_blank" rel="noopener noreferrer">Канал в MAX<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://t.me/ideivdeletg" target="_blank" rel="noopener noreferrer">Telegram<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="https://idei-v-dele.ru/" target="_blank" rel="noopener noreferrer">Сайт проекта<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a><a href="mailto:hello@idei-v-dele.ru" >Электронная почта<span aria-hidden="true"><span class="md-glyph" data-icon="out" aria-hidden="true"></span></span></a></div></section>
 </div></section>
 <script defer src="/atelier/works.js?v=1712"></script>
-<script defer src="/selection.js?v=20261221-home"></script>
+<script defer src="/selection.js?v=2112a"></script>
 </main>
 <footer><div class="frame">
- <span>© МАКСимум мебель</span><a href="/projects/">Все проекты</a><a href="/shop/">Материалы для ремонта</a><a href="/privacy/">Конфиденциальность</a><a href="/links/">Все контакты</a><a href="#top">Наверх ↑</a>
+ <span>© МАКСимум мебель</span><a href="/projects/">Все проекты</a><a href="/shop/">Материалы для ремонта</a><a href="/privacy/">Конфиденциальность</a><a href="/links/">Все контакты</a><a href="#top">Наверх <span class="md-glyph" data-icon="up" aria-hidden="true"></span></a>
 </div></footer>
 <script defer src="/marketing.js?v=20261123-seo"></script>
 </body>

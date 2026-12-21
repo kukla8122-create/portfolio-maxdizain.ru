@@ -27,7 +27,7 @@ em{color:var(--accent);font-weight:normal}
 .heading{align-items:end;margin-bottom:clamp(25px,3vw,52px)}
 .heading>a,.shortcuts a,.under,.actions>a:not(.primary){display:inline-block;line-height:1.4;padding:10px 0;border-bottom:1px solid;font-size:clamp(15px,1.04vw,18px)}
 .shortcuts,.actions,.engage-actions,.phones,.filters{flex-wrap:wrap;justify-content:flex-start;gap:16px 28px}
-.primary,.btn-gold,.engage-button{font-size:clamp(15px,1.05vw,18px);line-height:1.4;display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:16px 22px;background:var(--gold);color:var(--fir);font-weight:600;text-align:center;border-radius:2px}
+.primary,.btn-gold,.engage-button{font-size:clamp(15px,1.05vw,18px);line-height:1.4;display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:16px 22px;background:var(--gold);color:var(--fir);font-weight:600;text-align:center;border-radius:999px}
 .primary:hover,.btn-gold:hover,.engage-button:hover{background:#fae6c4;color:var(--fir)}
 .paper .engage-button{background:var(--fir);color:var(--milk)}
 .paper .engage-button:hover{background:#255342}
@@ -97,7 +97,7 @@ figcaption{font-size:14px;min-height:48px;color:var(--muted)}
 #portfolioGrid .photo{aspect-ratio:1.28}
 .more{margin-top:20px}
 .designer{display:grid;grid-template-columns:38% 54%;align-items:center;gap:8%}
-.designer img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 23%}
+.designer img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top}
 .designer p:not(.eyebrow){max-width:55ch}
 .steps h3{font-size:clamp(25px,2vw,36px)}
 blockquote{font:normal clamp(21px,1.65vw,30px)/1.38 var(--serif);letter-spacing:-.01em}
@@ -133,17 +133,26 @@ footer .frame{padding:30px 0;flex-wrap:wrap;font-size:15px;color:var(--muted)}
 
 /* Native dialogs keep keyboard focus and return it on close. */
 html:has(dialog[open]){overflow:hidden}
-dialog{color:var(--milk);border:none;padding:0;background:var(--fir);max-width:96vw;max-height:96dvh}
+dialog{color:var(--milk);border:none;padding:0;background:var(--fir);max-width:100vw;max-height:100dvh}
 dialog::backdrop{background:#061511ed}
 .close{top:12px;right:12px;z-index:2;font-size:32px}
-#lightbox{width:96vw;background:transparent}
-#lightboxImg{width:100%;height:74vh;height:74dvh;object-fit:contain}
+#lightbox{width:100vw;height:100dvh;background:#071c18}
+#lightbox[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#lightbox .control{padding:10px 8px max(12px,env(safe-area-inset-bottom));max-height:35dvh;overflow:auto}
+#lightbox .control button{flex:none}
+#lightbox .close,#scalePhoto{top:max(12px,env(safe-area-inset-top));border:1px solid #ffffff54;font-size:20px}
+#scalePhoto{position:absolute;left:12px;color:white;display:grid;place-items:center;width:46px;height:46px;background:#102e28da;border-radius:50%;z-index:2}
+.photo-view{width:100%;height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+.photo-view.zoomed #lightboxImg{width:max(200%,var(--wide));height:auto;max-width:none;min-height:100%;object-fit:contain}
+#lightboxImg{cursor:zoom-in}
+.zoomed #lightboxImg{cursor:zoom-out}
+#lightboxImg{width:100%;height:100%;object-fit:contain}
 .control{padding:12px 0;text-align:center;justify-content:center}
 .control button{font-size:24px;min-width:48px;height:48px}
 .control div{max-width:76ch}
 #lightboxTitle{color:var(--milk)}
 #lightboxDesc{font-size:14px}
-.md-plan{position:relative;width:min(94vw,64vh)}
+.md-plan{position:relative;width:min(94vw,max(310px,64dvh))}
 .md-plan img{width:100%;height:auto}
 .md-plan button{position:absolute;transform:translate(-50%,-50%);background:var(--fir);color:white;padding:12px;font-size:14px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -214,7 +223,7 @@ dialog::backdrop{background:#061511ed}
  .filters button{font-size:15px}
  #portfolioGrid{grid-template-columns:repeat(2,1fr)}
  #portfolioGrid .photo{aspect-ratio:1.1}
- .designer img{max-height:460px;aspect-ratio:5/4;object-position:50% 21%}
+ .designer img{aspect-ratio:4/5;max-width:410px;justify-self:center}
  .shortcuts,.engage-actions{gap:12px 16px}
  .choice-card>span{margin-top:12px}
  .choice-card small{margin-bottom:0}
@@ -222,7 +231,7 @@ dialog::backdrop{background:#061511ed}
  .phones a{font-size:22px}
  footer .frame{display:grid;grid-template-columns:1fr;gap:8px}
  footer a{padding:8px 0}
- #lightboxImg{height:65dvh}
+
  .control{gap:4px}
  #lightboxDesc{font-size:13px}
 }
@@ -265,3 +274,20 @@ dialog::backdrop{background:#061511ed}
 }
 .photo picture{display:block;width:100%;height:100%}
 .hub h1{font-size:clamp(32px,6vw,64px)}
+
+.mast #menuToggle,.shortcuts a,.heading>a,.under,.actions>a:not(.primary),footer .frame a{min-height:44px}
+.md-plan button{min-height:44px;padding:10px 13px;font-size:clamp(12px,3.4vw,15px);line-height:1.2}
+.choice-card{display:flex;flex-direction:column;align-items:flex-start}
+.choice-card small{margin-top:auto;display:flex;align-items:center;gap:7px;font-size:12px}
+.choice-card small .md-glyph{font-size:17px}
+.choice-card img{width:100%}
+#portfolioGrid .photo::after{content:'';position:absolute;inset:0;border:1px solid #102e281a;pointer-events:none}
+#play{white-space:nowrap}
+#play .md-glyph{margin-right:.3em}
+#contactForm :is(input:not([type=checkbox]),select,textarea){border-radius:12px}
+#contactForm select option{color:#102e28;background:#f7f4ec}
+@media(max-width:480px){
+ .designer .primary,.engage-actions>*{width:100%;justify-content:center}
+ .shortcuts{row-gap:5px}
+ .control div{font-size:14px}
+}

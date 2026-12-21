@@ -20,7 +20,7 @@
     const u=new URL(location.href); u.search=''; u.searchParams.set('pick',[...selected].join(','));u.hash='choose';return u.href;
   }
   function update() {
-    host.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(selected.has(b.dataset.id)));b.querySelector('small').textContent=selected.has(b.dataset.id)?'Выбрано ✓':'Выбрать ♡';});
+    host.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(selected.has(b.dataset.id)));b.querySelector('small').innerHTML=selected.has(b.dataset.id)?'Выбрано <span class="md-glyph" data-icon="check" aria-hidden="true"></span>':'Выбрать <span class="md-glyph" data-icon="heart" aria-hidden="true"></span>';});
     result.hidden=!selected.size;
     document.getElementById('selectionCount').textContent=selected.size ? `Вы выбрали: ${[...selected].map(id=>choices.find(c=>c.id===id).title).join(' · ')}` : 'Выберите один или несколько вариантов';
     document.getElementById('selectionLink').value=selected.size?link():'';
@@ -29,7 +29,7 @@
   }
   choices.forEach(c=>{
     const b=document.createElement('button');b.type='button';b.dataset.id=c.id;b.className='choice-card';
-    b.innerHTML=`<img src="${c.src}" alt="${c.title}" loading="lazy"><span>${c.title}</span><small>Выбрать <span aria-hidden="true">♡</span></small>`;
+    b.innerHTML=`<img src="${c.src}" alt="${c.title}" loading="lazy"><span>${c.title}</span><small></small>`;
     b.onclick=()=>{selected.has(c.id)?selected.delete(c.id):selected.add(c.id);update();track('kitchen_choice');};host.append(b);
   });
   if(!params.has('pick')) {try{JSON.parse(localStorage.getItem('maximum-kitchens')||'[]').forEach(id=>{if(choices.some(c=>c.id===id))selected.add(id);});}catch{}}

@@ -247,8 +247,10 @@ dialog::backdrop{background:#061511ed}
  @media(min-width:701px){
   .cases>a{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
   .triptych.list .offer{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
+  /* Cards with a location label need their own fourth track for the action. */
+  .triptych.housing-list .offer{grid-row:span 4}
   .list .offer h3{align-self:start}
-  .list .offer span{align-self:end}
+  .list .offer>span{align-self:end}
  }
  @media(min-width:951px){
   #services .offer{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}
@@ -291,3 +293,8 @@ dialog::backdrop{background:#061511ed}
  .shortcuts{row-gap:5px}
  .control div{font-size:14px}
 }
+
+footer .md-signature{display:grid;gap:4px;max-width:100%}
+footer .md-signature strong{font:normal 18px/1.35 var(--serif);color:var(--milk)}
+footer .frame{gap:12px 24px}
+@media(min-width:701px){footer .frame a{display:inline-flex;align-items:center}}

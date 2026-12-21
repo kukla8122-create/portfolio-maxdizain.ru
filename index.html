@@ -338,8 +338,10 @@ dialog::backdrop{background:#061511ed}
  @media(min-width:701px){
   .cases>a{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
   .triptych.list .offer{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
+  /* Cards with a location label need their own fourth track for the action. */
+  .triptych.housing-list .offer{grid-row:span 4}
   .list .offer h3{align-self:start}
-  .list .offer span{align-self:end}
+  .list .offer>span{align-self:end}
  }
  @media(min-width:951px){
   #services .offer{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}
@@ -382,9 +384,14 @@ dialog::backdrop{background:#061511ed}
  .shortcuts{row-gap:5px}
  .control div{font-size:14px}
 }
+
+footer .md-signature{display:grid;gap:4px;max-width:100%}
+footer .md-signature strong{font:normal 18px/1.35 var(--serif);color:var(--milk)}
+footer .frame{gap:12px 24px}
+@media(min-width:701px){footer .frame a{display:inline-flex;align-items:center}}
 </style>
 <script defer src="/atelier/studio.js?v=2112a"></script>
-<style>@media(min-width:951px){.hero h1{font-size:min(3.76vw,63px)}}@media(min-width:481px) and (max-width:700px){.hero h1{font-size:min(9.3vw,58px)}}.hero .lead p a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#cfae72}.hero .lead p a:hover{color:#efd195}</style><style>@media(min-width:701px){#housing .housing-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}#housing small{font:600 12px/1.45 system-ui;letter-spacing:.04em}</style><link rel="stylesheet" href="/atelier/controls.css?v=2112a">
+<style>@media(min-width:951px){.hero h1{font-size:min(3.76vw,63px)}}@media(min-width:481px) and (max-width:700px){.hero h1{font-size:min(9.3vw,58px)}}.hero .lead p a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#cfae72}.hero .lead p a:hover{color:#efd195}</style><style>@media(min-width:701px){#housing .housing-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}#housing small{font:600 12px/1.45 system-ui;letter-spacing:.04em}</style><link rel="stylesheet" href="/atelier/controls.css?v=2112b">
 </head>
 <body id="top">
 <noscript><div><img alt="Top.Mail.Ru" src="https://top-fwz1.mail.ru/counter?id=3772367;js=na" style="position:absolute;left:-9999px;"/></div></noscript>
@@ -509,7 +516,7 @@ dialog::backdrop{background:#061511ed}
 <script defer src="/selection.js?v=2112a"></script>
 </main>
 <footer><div class="frame">
- <span>© МАКСимум мебель</span><a href="/projects/">Все проекты</a><a href="/shop/">Материалы для ремонта</a><a href="/privacy/">Конфиденциальность</a><a href="/links/">Все контакты</a><a href="#top">Наверх <span class="md-glyph" data-icon="up" aria-hidden="true"></span></a>
+ <div class="md-signature"><strong>© МАКСимум мебель</strong><span class="md-owner">ИП Белякова Екатерина Александровна</span></div><a href="/projects/">Все проекты</a><a href="/shop/">Материалы для ремонта</a><a href="/privacy/">Конфиденциальность</a><a href="/links/">Все контакты</a><a href="#top">Наверх <span class="md-glyph" data-icon="up" aria-hidden="true"></span></a>
 </div></footer>
 <script defer src="/marketing.js?v=20261123-seo"></script>
 </body>

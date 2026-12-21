@@ -24,3 +24,20 @@ test('Portrait top, floor labels and image controls stay in place',()=>{
   assert.match(home,/class="photo-view"/);
   assert.doesNotMatch(read('viral-kitchen/index.html'),/<button class="primary floating"/);
 });
+
+test('Location labels and action links have separate subgrid rows',()=>{
+  const housing = home.split('id="housing"')[1].split('</section>')[0];
+  const cards = [...housing.matchAll(/<a class="offer"[^>]*>(.*?)<\/a>/gs)];
+  assert.equal(cards.length,4);
+  for(const [,markup] of cards) assert.match(markup,/^<small>.*<\/small><h3>.*<\/h3><p>.*<\/p><span>/s);
+  assert.match(read('atelier/atelier.css'),/\.triptych\.housing-list \.offer\{grid-row:span 4\}/);
+});
+test('Business details appear exactly once in every footer',()=>{
+  const urls = [...pages,'brief/index.html',...fs.readdirSync('viral-kitchen/result').map(k=>'viral-kitchen/result/'+k+'/index.html')];
+  const name = home.match(/class="md-owner">([^<]+)</)[1];
+  assert.match(name,/^ИП [А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+$/u);
+  for(const page of urls){
+    const footer=read(page).match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)[0];
+    assert.equal(footer.split(name).length,2,page);
+  }
+});

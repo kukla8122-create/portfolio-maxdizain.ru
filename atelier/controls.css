@@ -58,3 +58,20 @@ header .wrap .brand:has(.brand-logo) span{grid-column:2}
  header .wrap:has(.brand-logo) nav{gap:0 18px}
  header .wrap:has(.brand-logo) nav a{display:flex;align-items:center;min-height:44px;font-size:14px}
 }
+
+/* Keep the business name readable when footer columns wrap. */
+footer .md-owner{display:block;font:normal 14px/1.55 Arial,sans-serif;letter-spacing:normal;text-wrap:pretty;overflow-wrap:anywhere}
+footer>.md-owner{margin-top:14px}
+footer .wrap .md-owner{margin-top:5px}
+footer .footer-in .md-owner{color:#40554c}
+.cards .card-image{display:block;flex:none}
+.footer .wrap:has(>.md-owner){display:block}
+
+.cards .card-image img[width][height]{height:100%;object-fit:contain}
+header .wrap:has(.brand-logo) nav a{display:inline-flex;align-items:center;min-height:44px}
+header .wrap:has(.brand-logo) nav{row-gap:2px}
+.footer .wrap:has(>.md-owner) a{display:inline-flex;align-items:center;min-height:36px}
+
+header>nav>a,header>.wrap>nav>a,header.wrap>nav>a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+header>nav,header>.wrap>nav,header.wrap>nav{row-gap:2px;flex-wrap:wrap}
+.footer .wrap:has(>.md-owner) a{min-width:30px}

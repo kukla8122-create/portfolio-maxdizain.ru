@@ -120,10 +120,6 @@ input:not([type=checkbox]),select,textarea{display:block;width:100%;margin:6px 0
 input::placeholder{color:#b9c8c2}
 option{color:#102e28;background:var(--milk)}
 label{font-size:15px}
-form label:has(input){display:flex;gap:12px;align-items:start;color:var(--muted);margin:22px 0}
-form button{width:100%}
-form svg{width:24px;height:24px}
-#formSuccess,#contactStatus{margin-top:16px}
 .channels{margin-top:var(--space);border-top:1px solid var(--edge);padding-top:calc(var(--space)*.75)}
 .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:24px}
 .directory a{padding:15px 0;border-bottom:1px solid var(--edge);gap:6px}
@@ -286,8 +282,6 @@ dialog::backdrop{background:#061511ed}
 #portfolioGrid .photo::after{content:'';position:absolute;inset:0;border:1px solid #102e281a;pointer-events:none}
 #play{white-space:nowrap}
 #play .md-glyph{margin-right:.3em}
-#contactForm :is(input:not([type=checkbox]),select,textarea){border-radius:12px}
-#contactForm select option{color:#102e28;background:#f7f4ec}
 @media(max-width:480px){
  .designer .primary,.engage-actions>*{width:100%;justify-content:center}
  .shortcuts{row-gap:5px}

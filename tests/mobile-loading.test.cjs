@@ -52,8 +52,8 @@ for(const event of ['load','pointerdown','keydown','timeout']) {
     assert.equal(window.ym.a.length,2);
     assert.equal(scripts.length,0);
     callbacks[event].forEach(cb=>cb());
-    assert.equal(new Set(scripts).size,2);
+    assert.equal(new Set(scripts).size,1);
     Object.values(callbacks).flat().forEach(cb=>cb());
-    assert.equal(scripts.length,2);
+    assert.deepEqual(scripts,['https://mc.yandex.ru/metrika/tag.js']);
   });
 }

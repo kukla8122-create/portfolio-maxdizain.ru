@@ -7,8 +7,7 @@
     ['contact_channel', 'channel', 'origin', 'document_path', 'section'].forEach(function (key) {
       if (data && typeof data[key] === 'string') safe[key] = data[key];
     });
-    // Analytics must never change the outcome of a form submission.
-    try { if (typeof window.gtag === 'function') window.gtag('event', name, safe); } catch (_) {}
+    // Analytics must never change the behaviour of the site.
     try { if (typeof window.ym === 'function') window.ym(108660885, 'reachGoal', name, safe); } catch (_) {}
   }
   window.maximumTrack = send;

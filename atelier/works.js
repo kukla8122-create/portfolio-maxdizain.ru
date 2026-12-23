@@ -182,18 +182,5 @@ allPortfolioItems = allPortfolioItems.filter(item => {
 });
 const categoryOrder = {kitchen:0,wardrobe:1,interior:2,design:3};
 allPortfolioItems.sort((a,b)=>categoryOrder[a.category]-categoryOrder[b.category]);
-const phoneInputEl = document.getElementById('phoneInput');
-phoneInputEl.addEventListener('input', (e) => {
-    let v = e.target.value.replace(/\D/g, '');
-    if (v.length > 0) {
-        if (v[0] === '7' || v[0] === '8') v = v.substring(1);
-        let formatted = '+7';
-        if (v.length > 0) formatted += ' (' + v.substring(0, 3);
-        if (v.length > 3) formatted += ') ' + v.substring(3, 6);
-        if (v.length > 6) formatted += '-' + v.substring(6, 8);
-        if (v.length > 8) formatted += '-' + v.substring(8, 10);
-        e.target.value = formatted;
-    }
-});
 window.studioGallery(allPortfolioItems);
 })();

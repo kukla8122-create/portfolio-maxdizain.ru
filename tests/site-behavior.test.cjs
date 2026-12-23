@@ -20,7 +20,7 @@ test('Attribution tolerates blocked or corrupt storage and ignores unrelated val
  assert.equal(values.phone,undefined);assert.equal(values.name,undefined);assert.equal(values.utm_campaign,'script');
 });
 test('Personal MAX contact and MAX channel count as different actions, only once',()=>{
- let listener;const events=[];const ctx={window:{gtag:(...args)=>events.push(args)},location:new URL('https://portfolio-maxdizain.ru/'),URL,document:{addEventListener:(_,fn)=>listener=fn}};
+ let listener;const events=[];const ctx={window:{ym:(id,...args)=>events.push(args)},location:new URL('https://portfolio-maxdizain.ru/'),URL,document:{addEventListener:(_,fn)=>listener=fn}};
  vm.runInNewContext(fs.readFileSync('marketing.js','utf8'),ctx);
  const click=href=>{events.length=0;listener({target:{closest:()=>({getAttribute:()=>href})}});return JSON.parse(JSON.stringify(events));};
  let e=click('https://max.ru/channel_maxmebel_52');assert.equal(e.length,1);assert.equal(e[0][1],'channel_open');
@@ -46,14 +46,13 @@ test('Calculator validates area, calculates price and keeps selected listing',()
  elements.areaRange.value='600';elements.areaRange.input();assert.equal(elements.area.value,'600');assert.equal(elements.areaRange.max,600);
  elements.city.value='kazan';elements.city.change();assert.match(elements.avito.href,/avito.ru\/kazan\//);
 });
-test('Lead submission preserves attribution and reports success only on server confirmation',async()=>{
- function node(){return {value:'',checked:false,hidden:false,dataset:{},children:[],classList:{add(){},remove(){}},setAttribute(){},querySelector(){return this.label||(this.label=node());},querySelectorAll(){return this.children;},append(n){this.children.push(n);},addEventListener(name,fn){this[name]=fn;},reset(){this.resetCalled=true;}};}
- const ids={};for(const id of ['kitchenChoices','selectionResult','selectionStatus','selectionCount','selectionLink','copySelection','shareSelection','downloadSelection','contactForm','nameInput','phoneInput','serviceInput','contactStatus','formSuccess','privacyConsent','websiteHoneypot','requestText','copyRequest'])ids[id]=node();
- ids.nameInput.value='Проверка';ids.phoneInput.value='+79159530929';ids.serviceInput.value='Дизайн-проект';ids.privacyConsent.checked=true;
- const events=[];let body,ok=true;
- const ctx={document:{getElementById:id=>ids[id],createElement:()=>node(),querySelectorAll:()=>[]},window:{maximumAttribution:{get:()=>({utm_source:'telegram',utm_campaign:'alexey'})}},location:new URL('https://portfolio-maxdizain.ru/?service=design'),URL,URLSearchParams,Set,Date,navigator:{},localStorage:{getItem:()=>null,setItem(){}},gtag:(...args)=>events.push(args),AbortController,setTimeout,clearTimeout,fetch:async(_,options)=>{body=JSON.parse(options.body);return{ok,json:async()=>({ok})};}};
- vm.runInNewContext(fs.readFileSync('selection.js','utf8'),ctx);
- await ids.contactForm.submit({preventDefault(){}});assert.equal(body.utm_source,'telegram');assert.equal(body.utm_campaign,'alexey');assert(ids.contactForm.resetCalled);assert(events.some(e=>e[1]==='lead_submitted'));assert.equal(ids.contactForm.querySelector().disabled,false);
- events.length=0;ids.contactForm.resetCalled=false;ok=false;
- await ids.contactForm.submit({preventDefault(){}});assert(!ids.contactForm.resetCalled);assert(!events.some(e=>e[1]==='lead_submitted'));assert.match(ids.contactStatus.textContent,/Не удалось подтвердить/);assert.equal(ids.contactForm.querySelector().disabled,false);
+test('Direct contact only, with no background lead submission or foreign analytics',()=>{
+ const read=p=>fs.readFileSync(p,'utf8');
+ const home=read('index.html'),brief=read('brief/app.js');
+ assert.doesNotMatch(home+read('selection.js')+brief+read('privacy/index.html'),/contactForm|phoneInput|nameInput|website-leads|supabase|workers\.dev|googletagmanager|sendBrief|send-brief/i);
+ assert.match(home,/https:\/\/vk.me\/maximummebel/);
+ assert.match(home,/https:\/\/max.ru\/u\//);assert.match(home,/href="tel:/);
+ assert.match(brief,/id="download"/);assert.match(brief,/id="print"/);
+ assert.doesNotMatch(brief,/method:\s*['"]POST/i);
+ assert.match(read('brief/index.html'),/form-action 'none'/);
 });

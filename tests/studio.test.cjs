@@ -44,8 +44,9 @@ test('Gallery entries and previews resolve, categories and original images remai
 });
 test('Sketch still and contact safeguards are present',()=>{
   assert.match(main,/class="sketch"/);
-  assert.match(main,/id="websiteHoneypot"/);
-  assert.match(main,/id="privacyConsent"[^>]*required/);
+  assert.doesNotMatch(main,/<form|id="(?:websiteHoneypot|privacyConsent|contactForm)"/);
+  assert.match(main,/href="\/privacy\/"/);
+  assert.match(main,/href="\/brief\/"/);
   assert.match(read('atelier/studio.js'),/prefers-reduced-motion/);
   for (const p of ['kitchen','kitchen-small']) assert.ok(fs.statSync('atelier/'+p+'.webp').size < 180000);
 });

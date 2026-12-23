@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://portfolio-maxdizain.ru/images/added/photo-17.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://portfolio-maxdizain.ru/viral-kitchen/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"Какой стиль кухни твой?","description":"Тест из 6 вопросов для знакомства с предпочтениями в дизайне кухни. Результат носит рекомендательный характер.","inLanguage":"ru-RU","url":"https://portfolio-maxdizain.ru/viral-kitchen/","publisher":{"@type":"Organization","name":"МАКСимум мебель","url":"https://portfolio-maxdizain.ru/","logo":"https://portfolio-maxdizain.ru/favicon-192.png"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"Тест: какой стиль кухни вам подходит","description":"Тест из 6 вопросов для знакомства с предпочтениями в дизайне кухни. Результат носит рекомендательный характер.","inLanguage":"ru-RU","url":"https://portfolio-maxdizain.ru/viral-kitchen/","publisher":{"@type":"Organization","name":"МАКСимум мебель","url":"https://portfolio-maxdizain.ru/","logo":"https://portfolio-maxdizain.ru/favicon-192.png"}}</script>
   <link rel="preconnect" href="https://portfolio-maxdizain.ru" crossorigin>
   <style>
     :root{
@@ -59,7 +59,7 @@
     .answer .answer-number{font:17px Georgia,serif;border-radius:50%;color:#735124}
     @media(max-width:760px){.quiz-main{min-width:0}.topbar .top-cta{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:12px;padding:8px 12px}.topbar .brand{min-width:0}}
     </style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-458E2GVMPL"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-458E2GVMPL');</script><script defer src="/metrika.js?v=20261123-seo"></script><script defer src="/attribution.js?v=20261123"></script><link rel="stylesheet" href="/atelier/inner.css?v=1712">
+<script defer src="/metrika.js?v=20261123-seo"></script><script defer src="/attribution.js?v=20261123"></script><link rel="stylesheet" href="/atelier/inner.css?v=1712">
 <link rel="stylesheet" href="/atelier/controls.css?v=2112b">
 </head>
 <body>
@@ -75,7 +75,7 @@
       <div class="wrap hero-grid">
         <div>
           <div class="eyebrow"><span class="dot"></span>Тест для тех, кто планирует кухню</div>
-          <h1>Какая кухня <span class="accent">действительно</span> твоя?</h1>
+          <h1>Тест: какой <span class="accent">стиль кухни</span> вам подходит</h1>
           <p class="lead">6 быстрых вопросов. В конце — твой <b>персональный паспорт кухни</b>: стиль, палитра, практичные решения и карточка, которой можно поделиться во ВКонтакте.</p>
           <div class="hero-actions">
             <button class="primary" data-start>Узнать свой тип кухни <span><span class="md-glyph" data-icon="right" aria-hidden="true"></span></span></button>
@@ -234,7 +234,7 @@
       const contenders=Object.keys(scores).filter(k=>scores[k]===max);
       currentProfile=contenders[0]||'smart';
       showResult(currentProfile);showStep();
-      if(typeof gtag==='function')gtag('event','quiz_completed',{quiz_result:currentProfile});
+
       confetti();
     }
 
@@ -277,14 +277,14 @@
     function shareUrl(){return new URL('/viral-kitchen/result/'+(currentProfile||'quiet')+'/', location.origin).href}
 
     document.getElementById('vkShare').onclick=()=>{
-      if(typeof gtag==='function')gtag('event','share_quiz_result',{quiz_result:currentProfile,share_target:'vk'});
+
       const p=profiles[currentProfile];
       const url='https://vk.com/share.php?url='+encodeURIComponent(shareUrl())+'&title='+encodeURIComponent('Мой тип кухни — '+p.title)+'&description='+encodeURIComponent('Я прошла тест МАКСимум мебель. А у тебя какой тип кухни?');
       window.open(url,'_blank','noopener,noreferrer');
     };
 
     document.getElementById('nativeShare').onclick=async()=>{
-      if(typeof gtag==='function')gtag('event','share_quiz_result',{quiz_result:currentProfile,share_target:'native'});
+
       const p=profiles[currentProfile];
       const data={title:'Мой тип кухни — '+p.title,text:'Я — «'+p.title+'». А у тебя какой тип кухни? Пройди тест 👇',url:shareUrl()};
       try{
@@ -402,5 +402,5 @@
     else render();
   </script>
 
-<script defer src="/marketing.js?v=20261123-seo"></script></body>
+<script defer src="/marketing.js?v=2312rf"></script></body>
 </html>

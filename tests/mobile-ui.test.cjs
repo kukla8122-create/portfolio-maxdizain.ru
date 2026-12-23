@@ -7,7 +7,8 @@ const pages = Array.from(read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g),
   m => new URL(m[1]).pathname.slice(1).replace(/(^|\/)$/,'$1index.html'));
 
 test('Vector controls and portfolio anchors on indexed pages',()=>{
-  assert.ok(pages.length>=28);
+  assert.equal(new Set(pages).size,16, '29 original URLs minus 13 moves');
+  assert.equal(new Set(pages).size,pages.length);
   for(const page of pages){
     const html = read(page);
     assert.doesNotMatch(html,/↗|↘|⤢|<a href="\/">Портфолио<\/a>/,page);

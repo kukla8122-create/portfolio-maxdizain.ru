@@ -7,7 +7,8 @@ const pages = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(m => new URL(m[1]).pathname.replace(/\/$/, '/index.html').slice(1));
 const main = read('index.html');
 test('Both phone links and direct designer contact on every public page', () => {
-  assert.ok(pages.length >= 24);
+  assert.equal(pages.length,16, '29 original URLs minus 13 moves');
+  assert.ok(pages.includes('shop/articles/compare-kitchen-quotes/index.html'));
   const direct = main.match(/href="https:\/\/max\.ru\/u\/[^"]+"/)[0];
   for (const page of pages) {
     const doc = read(page);

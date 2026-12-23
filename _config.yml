@@ -1,0 +1,12 @@
+# Publish the portfolio and its client briefs only on GitHub Pages.
+# Keep the independent application and its server code out of the web root.
+exclude:
+  - digital-factory
+  - api
+  - _brief-backend
+  - scripts
+  - tests
+  - vercel.json
+  - README.md
+  - node_modules
+  - vendor
